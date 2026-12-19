@@ -22,7 +22,7 @@ router.post(
       const userId = req.user.userId;
 
       // Extract text from resume
-      const extractedText = await extractTextFromBuffer(req.file.buffer);
+      const extractedText = await extractTextFromBuffer(req.file.buffer, req.file.mimetype);
 
       if (!extractedText || extractedText.trim().length < 50) {
         return res.status(400).json({ message: "Could not extract enough text from the resume" });
