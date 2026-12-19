@@ -2,13 +2,16 @@
 
 MERN app that scores resumes for ATS compatibility and gives improvement suggestions using OpenAI.
 
-## What it does
+## Features
 
-- Upload PDF/DOCX resume
-- Get ATS score + keyword analysis
+- Upload PDF / DOCX resume
+- Real ATS score + keyword analysis
 - Role-based matching
-- History of past uploads
-- JWT auth
+- Resume history
+- JWT auth with httpOnly cookies
+- Account lockout after failed logins
+- Rate limiting on login and upload
+- Helmet security headers
 
 ## Stack
 
@@ -25,7 +28,7 @@ cd ai-resume-analyzer
 cd backend
 npm install
 cp .env.example .env   # fill in your keys
-npm start
+npm run dev
 
 # Frontend (new terminal)
 cd frontend
@@ -45,8 +48,12 @@ CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
 OPENAI_API_KEY=
+FRONTEND_URL=http://localhost:5173
+NODE_ENV=development
 ```
 
 ## Notes
 
-Built as a full-stack practice project. File upload + AI analysis + auth flow all wired up.
+- Login locks the account for 30 min after 5 failed attempts
+- Cookies become secure automatically when NODE_ENV=production
+- Set FRONTEND_URL to your deployed frontend domain in production
